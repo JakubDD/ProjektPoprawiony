@@ -1,0 +1,54 @@
+﻿<Window x:Class="QuizWpf.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Quiz WPF" Height="450" Width="800">
+    <Grid Margin="10">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="3*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Lista quizów -->
+        <GroupBox Header="Quizy" Grid.Row="0" Grid.Column="0" Margin="5">
+            <Grid>
+                <ListBox x:Name="QuizListBox"
+                         DisplayMemberPath="Title"
+                         SelectionChanged="QuizListBox_SelectionChanged"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Szczegóły quizu -->
+        <GroupBox Header="Opis quizu" Grid.Row="0" Grid.Column="1" Margin="5">
+            <Grid>
+                <TextBlock x:Name="QuizDescriptionTextBlock"
+                           TextWrapping="Wrap"
+                           Margin="5"
+                           FontSize="14"/>
+            </Grid>
+        </GroupBox>
+
+        <!-- Pytania i odpowiedzi -->
+        <GroupBox Header="Pytania i odpowiedzi" Grid.Row="1" Grid.ColumnSpan="2" Margin="5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="3*"/>
+                </Grid.ColumnDefinitions>
+
+                <ListBox x:Name="QuestionListBox"
+                         Grid.Column="0"
+                         DisplayMemberPath="Text"
+                         SelectionChanged="QuestionListBox_SelectionChanged"
+                         Margin="5"/>
+
+                <ListBox x:Name="AnswerListBox"
+                         Grid.Column="1"
+                         Margin="5" SelectionChanged="AnswerListBox_SelectionChanged"/>
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>
